@@ -31,5 +31,23 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 ## Testing
 * Unit and Integration Testing: Both the Customer Service and Fraud Service have robust unit and integration tests to ensure that they function as expected.
 * Test Scenarios: Tests are written using the Given-When-Then format, which enhances readability and consistency.
+## Configuration Management
+Separation of Configurations: Configuration setups like RestTemplate, MockRestServiceServer, and others are managed separately to maintain modularity and ease of maintenance.
+## API Design
+Idempotency: Endpoints are designed with idempotency in mind, ensuring that repeated requests do not have unintended consequences.
+
+# CI/CD Automation
+Automation is a critical aspect of our development workflow. We use CI/CD pipelines to ensure seamless integration and continuous delivery.
+
+* Automated Builds: Each service has its own automated build pipeline, ensuring that Docker images are consistently built and published.
+* Testing Automation: Automated tests are integrated into the CI/CD pipeline, catching issues early in the development cycle.
+* Deployment Pipelines: Services are deployed independently, with each having its own Docker image and deployment configuration.
+
+# Technology Stack
+* Java: The primary language used to develop our services.
+* Spring Boot: The framework for building RESTful APIs.
+* Docker: Used for containerizing and deploying our services.
+* CI/CD Tools: A set of tools used to automate our build, test, and deployment processes.
+
 
 
