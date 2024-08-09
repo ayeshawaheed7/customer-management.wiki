@@ -14,6 +14,7 @@ As the project evolved, we identified the need for certain modules to function m
 * Independent Build Processes: Each service can be built and tested separately, minimizing interdependencies.
 * Dedicated Databases: Each service manages its own database, following the Database per Service pattern.
 * Separate Deployment Pipelines: The services can be deployed independently using Docker images, providing flexibility and scalability.
+* Inter-Service Communication: Currently, we utilize RestTemplate to facilitate efficient and reliable communication between the Customer Service and Fraud Service.
 
 # Current Architecture
 The current architecture is a hybrid of a modular monolith and microservices, comprising:
