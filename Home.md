@@ -4,13 +4,13 @@ The Customer Management Service is a RESTful API developed to manage customer-re
 
 # Architecture
 
-**Modular Monolith**
+## Modular Monolith
 The initial architecture was based on a Modular Monolith approach. This structure allowed us to maintain distinct modules within a single application while benefiting from:
 
 - **Centralized Codebase:** Easier management of interdependent components.
 - **Separation of Concerns:** Clear boundaries between different domains within the application, reducing complexity.
 
-**Transition to Microservices**
+## Transition to Microservices
 As the project evolved, we identified the need for certain modules to function more autonomously. Consequently, the Customer Service and Fraud Service were transformed into independent microservices, although they remain within the parent module of the monolith. These services now have:
 
 - **Independent Build Processes:** Each service can be built and tested separately, minimizing interdependencies.
@@ -18,7 +18,7 @@ As the project evolved, we identified the need for certain modules to function m
 - **Separate Deployment Pipelines:** The services can be deployed independently using Docker images, providing flexibility and scalability.
 - **Inter-Service Communication:** We have transitioned from using RestTemplate to Feign Client for more efficient and declarative microservice communication.
 
-**Current Architecture**
+## Current Architecture
 The current architecture is a hybrid of a modular monolith and microservices, comprising:
 
 - **Customer Service:** Handles customer data management and registration. It integrates with the Fraud Service to ensure that new registrations are not fraudulent before committing them to the database. Customer Service also communicates with the Notification Service to send notifications to users.
