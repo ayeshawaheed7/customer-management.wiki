@@ -1,7 +1,8 @@
-**Introduction**
+# Introduction
+
 The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. This project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, key modules—Customer Service and Fraud Service—were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module. Additionally, we have integrated Eureka Server for service discovery, Notification Service for sending notifications, and switched from RestTemplate to Feign Client for microservice communication.
 
-**Architecture**
+# Architecture
 
 **Modular Monolith**
 The initial architecture was based on a Modular Monolith approach. This structure allowed us to maintain distinct modules within a single application while benefiting from:
@@ -26,7 +27,8 @@ The current architecture is a hybrid of a modular monolith and microservices, co
 - **Notification Service:** Manages sending notifications to users as part of the customer management process.
 - **Feign Client:** Replaces RestTemplate for inter-service communication, offering a more streamlined and declarative approach.
 
-**Best Practices**
+# Best Practices
+
 We follow industry best practices to ensure the quality, reliability, and scalability of our system.
 
 - **Code Quality**
@@ -49,7 +51,7 @@ We follow industry best practices to ensure the quality, reliability, and scalab
   - **Testing Automation:** Automated tests are integrated into the CI/CD pipeline, catching issues early in the development cycle.
   - **Deployment Pipelines:** Services are deployed independently, with each having its own Docker image and deployment configuration.
 
-**Technology Stack**
+# Technology Stack
 - **Java:** The primary language used to develop our services.
 - **Spring Boot:** The framework for building RESTful APIs.
 - **Docker:** Used for containerizing and deploying our services.
