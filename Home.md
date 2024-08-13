@@ -1,54 +1,59 @@
-# Introduction
-The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. This project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, two key modules **Customer Service** and **Fraud Service** were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module.
+**Introduction**
+The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. This project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, key modules—Customer Service and Fraud Service—were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module. Additionally, we have integrated Eureka Server for service discovery, Notification Service for sending notifications, and switched from RestTemplate to Feign Client for microservice communication.
 
-# Architecture
-## Modular Monolith
+**Architecture**
+
+**Modular Monolith**
 The initial architecture was based on a Modular Monolith approach. This structure allowed us to maintain distinct modules within a single application while benefiting from:
 
-* Centralized Codebase: Easier management of interdependent components.
-* Separation of Concerns: Clear boundaries between different domains within the application, reducing complexity.
+- **Centralized Codebase:** Easier management of interdependent components.
+- **Separation of Concerns:** Clear boundaries between different domains within the application, reducing complexity.
 
-## Transition to Microservices
+**Transition to Microservices**
 As the project evolved, we identified the need for certain modules to function more autonomously. Consequently, the Customer Service and Fraud Service were transformed into independent microservices, although they remain within the parent module of the monolith. These services now have:
 
-* Independent Build Processes: Each service can be built and tested separately, minimizing interdependencies.
-* Dedicated Databases: Each service manages its own database, following the Database per Service pattern.
-* Separate Deployment Pipelines: The services can be deployed independently using Docker images, providing flexibility and scalability.
-* Inter-Service Communication: Currently, we utilize RestTemplate to facilitate efficient and reliable communication between the Customer Service and Fraud Service.
+- **Independent Build Processes:** Each service can be built and tested separately, minimizing interdependencies.
+- **Dedicated Databases:** Each service manages its own database, following the Database per Service pattern.
+- **Separate Deployment Pipelines:** The services can be deployed independently using Docker images, providing flexibility and scalability.
+- **Inter-Service Communication:** We have transitioned from using RestTemplate to Feign Client for more efficient and declarative microservice communication.
 
-# Current Architecture
+**Current Architecture**
 The current architecture is a hybrid of a modular monolith and microservices, comprising:
 
-* Customer Service: Handles customer data management and registration. It integrates with the Fraud Service to ensure that new registrations are not fraudulent before committing them to the database.
-* Fraud Service: Dedicated to detecting and mitigating fraudulent activities, particularly during customer registration.
-Both services are built, tested, and deployed independently, yet they remain part of the overall modular monolith, ensuring that they can interact seamlessly.
+- **Customer Service:** Handles customer data management and registration. It integrates with the Fraud Service to ensure that new registrations are not fraudulent before committing them to the database. Customer Service also communicates with the Notification Service to send notifications to users.
+- **Fraud Service:** Dedicated to detecting and mitigating fraudulent activities, particularly during customer registration. Both services are built, tested, and deployed independently, yet they remain part of the overall modular monolith, ensuring that they can interact seamlessly.
+- **Eureka Server:** Facilitates service discovery, allowing services to find and communicate with each other dynamically.
+- **Notification Service:** Manages sending notifications to users as part of the customer management process.
+- **Feign Client:** Replaces RestTemplate for inter-service communication, offering a more streamlined and declarative approach.
 
-# Best Practices
+**Best Practices**
 We follow industry best practices to ensure the quality, reliability, and scalability of our system.
 
-## Code Quality
-* Modularization: Each module and service is clearly defined, with responsibilities well-separated to maintain a clean codebase.
-* Microservice Independence: Despite being part of a monolith, our microservices are designed to operate independently, allowing for individual builds, tests, and deployments.
-## Testing
-* Unit and Integration Testing: Both the Customer Service and Fraud Service have robust unit and integration tests to ensure that they function as expected.
-* Test Scenarios: Tests are written using the Given-When-Then format, which enhances readability and consistency.
-## Configuration Management
-Separation of Configurations: Configuration setups like RestTemplate, MockRestServiceServer, and others are managed separately to maintain modularity and ease of maintenance.
-## API Design
-Idempotency: Endpoints are designed with idempotency in mind, ensuring that repeated requests do not have unintended consequences.
+- **Code Quality**
+  - **Modularization:** Each module and service is clearly defined, with responsibilities well-separated to maintain a clean codebase.
+  - **Microservice Independence:** Despite being part of a monolith, our microservices are designed to operate independently, allowing for individual builds, tests, and deployments.
 
-# CI/CD Automation
-Automation is a critical aspect of our development workflow. We use CI/CD pipelines to ensure seamless integration and continuous delivery.
+- **Testing**
+  - **Unit and Integration Testing:** Both the Customer Service and Fraud Service have robust unit and integration tests to ensure that they function as expected.
+  - **Test Scenarios:** Tests are written using the Given-When-Then format, which enhances readability and consistency.
 
-* Automated Builds: Each service has its own automated build pipeline, ensuring that Docker images are consistently built and published.
-* Testing Automation: Automated tests are integrated into the CI/CD pipeline, catching issues early in the development cycle.
-* Deployment Pipelines: Services are deployed independently, with each having its own Docker image and deployment configuration.
+- **Configuration Management**
+  - **Separation of Configurations:** Configuration setups like Feign Client, RestTemplate, MockRestServiceServer, and others are managed separately to maintain modularity and ease of maintenance.
 
-# Technology Stack
-* Java: The primary language used to develop our services.
-* Spring Boot: The framework for building RESTful APIs.
-* Docker: Used for containerizing and deploying our services.
-* CI/CD Tools: A set of tools used to automate our build, test, and deployment processes.
+- **API Design**
+  - **Idempotency:** Endpoints are designed with idempotency in mind, ensuring that repeated requests do not have unintended consequences.
 
+- **CI/CD Automation**
+  - **Automation:** Automation is a critical aspect of our development workflow. We use CI/CD pipelines to ensure seamless integration and continuous delivery.
+  - **Automated Builds:** Each service has its own automated build pipeline, ensuring that Docker images are consistently built and published.
+  - **Testing Automation:** Automated tests are integrated into the CI/CD pipeline, catching issues early in the development cycle.
+  - **Deployment Pipelines:** Services are deployed independently, with each having its own Docker image and deployment configuration.
 
-
+**Technology Stack**
+- **Java:** The primary language used to develop our services.
+- **Spring Boot:** The framework for building RESTful APIs.
+- **Docker:** Used for containerizing and deploying our services.
+- **Eureka Server:** For service discovery.
+- **Notification Service:** For sending notifications.
+- **Feign Client:** For inter-service communication.
+- **CI/CD Tools:** A set of tools used to automate our build, test, and deployment processes.
