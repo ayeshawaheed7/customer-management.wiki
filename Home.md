@@ -1,6 +1,6 @@
 # Introduction
 
-The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. This project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, key modules—Customer Service and Fraud Service—were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module. Additionally, we have integrated Eureka Server for service discovery, Notification Service for sending notifications, and switched from RestTemplate to Feign Client for microservice communication.
+The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. This project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, key modules—Customer Service and Fraud Service—were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module. Additionally, we have integrated Eureka Server for service discovery, Notification Service for sending notifications, and switched from RestTemplate to Feign Client for microservice communication. We also now implement distributed tracing with OpenTelemetry and send traces to Zipkin for better observability and performance monitoring.
 
 # Architecture
 
@@ -17,6 +17,7 @@ As the project evolved, we identified the need for certain modules to function m
 - **Dedicated Databases:** Each service manages its own database, following the Database per Service pattern.
 - **Separate Deployment Pipelines:** The services can be deployed independently using Docker images, providing flexibility and scalability.
 - **Inter-Service Communication:** We have transitioned from using RestTemplate to Feign Client for more efficient and declarative microservice communication.
+- **Distributed Tracing:** Implemented using OpenTelemetry to trace requests across services and send traces to Zipkin for comprehensive performance monitoring and troubleshooting.
 
 ## Current Architecture
 The current architecture is a hybrid of a modular monolith and microservices, comprising:
@@ -26,6 +27,7 @@ The current architecture is a hybrid of a modular monolith and microservices, co
 - **Eureka Server:** Facilitates service discovery, allowing services to find and communicate with each other dynamically.
 - **Notification Service:** Manages sending notifications to users as part of the customer management process.
 - **Feign Client:** Replaces RestTemplate for inter-service communication, offering a more streamlined and declarative approach.
+- **Distributed Tracing:** Utilizes OpenTelemetry for tracing service interactions and sends traces to Zipkin for enhanced visibility into system performance.
 
 # Best Practices
 
@@ -58,4 +60,5 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 - **Eureka Server:** For service discovery.
 - **Notification Service:** For sending notifications.
 - **Feign Client:** For inter-service communication.
+- **Distributed Tracing:** Implemented using OpenTelemetry and Zipkin for tracing and performance monitoring.
 - **CI/CD Tools:** A set of tools used to automate our build, test, and deployment processes.
