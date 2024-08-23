@@ -46,7 +46,7 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 - **Configuration Management**
   - **Separation of Configurations:** Configuration setups like Feign Client, RestTemplate, MockRestServiceServer, and others are managed separately to maintain modularity and ease of maintenance.
 
-- **API Design**
+- **API / Event Design**
   - **Idempotency:** Both endpoints and event processing are designed with idempotency in mind. This ensures that repeated requests and event handling operations triggered by the same input are processed only once, preventing unintended duplicate actions and maintaining system consistency.
 
 - **CI/CD Automation**
