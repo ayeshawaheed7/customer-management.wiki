@@ -1,17 +1,17 @@
-# Introduction
+## Introduction
 
 The Customer Management Service is a RESTful API developed to manage customer-related operations within our platform. This service is designed with scalability, reliability, and maintainability in mind. The project began as a Modular Monolith with a Multi-Module Monolithic Architecture, designed to streamline development and maintain a clear separation of concerns within a single codebase. As we progressed, key modules—Customer Service and Fraud Service—were transitioned into microservices. These microservices now operate independently, each with its own build process, database, deployment pipeline, and Docker image, while still being part of the parent module. Additionally, we have integrated Eureka Server for service discovery, Notification Service for sending notifications, and switched from RestTemplate to Feign Client for microservice communication. Recently, we adopted an event-driven architecture to further decouple services, enhancing scalability and reliability. Distributed tracing with OpenTelemetry and Zipkin continues to provide robust observability and performance monitoring.
 
 
-# Architecture
+## Architecture
 
-## Modular Monolith
+### Modular Monolith
 The initial architecture was based on a Modular Monolith approach. This structure allowed us to maintain distinct modules within a single application while benefiting from:
 
 - **Centralized Codebase:** Easier management of interdependent components.
 - **Separation of Concerns:** Clear boundaries between different domains within the application, reducing complexity.
 
-## Transition to Microservices
+### Transition to Microservices
 As the project evolved, we identified the need for certain modules to function more autonomously. Consequently, the Customer Service and Fraud Service were transformed into independent microservices, although they remain within the parent module of the monolith. These services now have:
 
 - **Independent Build Processes:** Each service can be built and tested separately, minimizing interdependencies.
@@ -21,7 +21,7 @@ As the project evolved, we identified the need for certain modules to function m
 - **Event-Driven Communication:** We transitioned from using synchronous API calls via RestTemplate and Feign Client to an event-driven architecture for some services. This allows these services to publish and subscribe to events, decoupling them further and enhancing system scalability where needed.
 - **Distributed Tracing:** Implemented using OpenTelemetry to trace requests across services and send traces to Zipkin for comprehensive performance monitoring and troubleshooting.
 
-## Current Architecture
+### Current Architecture
 The current architecture is a hybrid of a modular monolith and microservices, comprising:
 
 - **Customer Service:** Handles customer data management and registration. It integrates with the Fraud Service to ensure that new registrations are not fraudulent before committing them to the database. The service also publishes events to the Notification Service to send notifications to users, using idempotency keys to ensure reliable and single processing of each event.
@@ -31,12 +31,12 @@ The current architecture is a hybrid of a modular monolith and microservices, co
 - **Feign Client:** Replaces RestTemplate for inter-service communication, offering a more streamlined and declarative approach.
 - **Distributed Tracing:** Utilizes OpenTelemetry for tracing service interactions and sends traces to Zipkin for enhanced visibility into system performance.
 
-# Containerization and Deployment
+## Containerization and Deployment
 
 - **Docker:** Services are containerized using Docker, allowing for consistent builds and deployments.
 - **Kubernetes (K8s):** All applications are deployed in Kubernetes, which manages orchestration and ensures high availability.
 
-# Best Practices
+## Best Practices
 
 We follow industry best practices to ensure the quality, reliability, and scalability of our system.
 
@@ -60,7 +60,7 @@ We follow industry best practices to ensure the quality, reliability, and scalab
   - **Testing Automation:** Automated tests are integrated into the CI/CD pipeline, catching issues early in the development cycle.
   - **Deployment Pipelines:** Services are deployed independently, with each having its own Docker image and deployment configuration.
 
-# Technology Stack
+## Technology Stack
 - **Java:** The primary language used to develop our services.
 - **Spring Boot:** The framework for building RESTful APIs.
 - **Docker:** Used for containerizing and deploying our services.
