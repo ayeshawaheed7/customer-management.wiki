@@ -31,6 +31,11 @@ The current architecture is a hybrid of a modular monolith and microservices, co
 - **Feign Client:** Replaces RestTemplate for inter-service communication, offering a more streamlined and declarative approach.
 - **Distributed Tracing:** Utilizes OpenTelemetry for tracing service interactions and sends traces to Zipkin for enhanced visibility into system performance.
 
+# Containerization and Deployment
+
+- **Docker:** Services are containerized using Docker, allowing for consistent builds and deployments.
+- **Kubernetes (K8s):** All applications are deployed in Kubernetes, which manages orchestration and ensures high availability.
+
 # Best Practices
 
 We follow industry best practices to ensure the quality, reliability, and scalability of our system.
@@ -59,6 +64,7 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 - **Java:** The primary language used to develop our services.
 - **Spring Boot:** The framework for building RESTful APIs.
 - **Docker:** Used for containerizing and deploying our services.
+- **Kubernetes (K8s):** For deployment and orchestration.
 - **Eureka Server:** For service discovery.
 - **Event-Driven Architecture:** Implemented to decouple services and enhance scalability and reliability.
 - **Idempotency Keys:** Used to ensure that events and requests are processed uniquely and only once across services, preventing duplicates.
