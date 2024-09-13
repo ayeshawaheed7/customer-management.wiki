@@ -71,3 +71,11 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 - **Feign Client:** For inter-service communication.
 - **Distributed Tracing:** Implemented using OpenTelemetry and Zipkin for tracing and performance monitoring.
 - **CI/CD Tools:** A set of tools used to automate our build, test, and deployment processes.
+
+## Observability
+Customer Service checks customers with Fraud Service via Feign Client, sends notifications via events, and registers data. Feign Client ensures synchronous verification and data integrity, while events manage notifications. Distributed tracing provides visibility into these interactions, showing the flow between services.
+
+
+
+
+
