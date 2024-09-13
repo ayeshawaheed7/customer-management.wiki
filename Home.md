@@ -76,6 +76,6 @@ We follow industry best practices to ensure the quality, reliability, and scalab
 Customer Service checks customers with Fraud Service via Feign Client, sends notifications via events, and registers data. Feign Client ensures synchronous verification and data integrity, while events manage notifications. Distributed tracing provides visibility into these interactions, showing the flow between services.
 
 
+<img width="1512" alt="Screenshot 2024-09-13 at 10 02 48 AM" src="https://github.com/user-attachments/assets/63fbaf99-d2be-48ff-9c57-471c88645243">
 
-
-
+<img width="1512" alt="Screenshot 2024-09-13 at 10 03 21 AM" src="https://github.com/user-attachments/assets/e738c2f4-5e9b-4106-8a92-ab927e679cab">
